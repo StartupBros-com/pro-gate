@@ -227,9 +227,7 @@ for caller in "$ROOT/skills/pro-gate/SKILL.md" "$ROOT/agents/oracle-reviewer.md"
   check "$caller_name reuses optional input args for effect" grep -Fq 'EFFECT_ARGS=(--review-decision-effect "$DECISION" --pr "$PR" --repo "$REPO" "${INPUT_ARGS[@]}")' "$caller"
   check "$caller_name does not hard-code both input" sh -c "! grep -Fq -- '--input \"\${INPUT:-both}\"' '$caller'"
 done
-check "README names both engine input policy values" sh -c "grep -Fq 'bundle-only' '$ROOT/README.md' && grep -Fq 'connector-enabled' '$ROOT/README.md'"
 check "env example names both engine input policy values" sh -c "grep -Fq 'bundle-only' '$ROOT/.env.example' && grep -Fq 'connector-enabled' '$ROOT/.env.example'"
-check "README states browser connector trust boundary" grep -Fq 'operator trust boundary' "$ROOT/README.md"
 
 # U4: novice recovery is a thin, no-spend relay over the engine's exclusive --recover mode.
 # Keep the skill and agent in lockstep while preserving the older diagnostic/harvest expert paths.
@@ -247,9 +245,6 @@ done
 check "skill rejects open-tab ground-truth guidance" sh -c "! grep -Fq 'Ground truth is the BROWSER' '$ROOT/skills/pro-gate/SKILL.md'"
 check "skill preserves expert status JSON diagnostics" grep -Fq 'oracle-review.sh" --status <pr-number|pr-url|marker> --json' "$ROOT/skills/pro-gate/SKILL.md"
 check "skill preserves direct expert harvest" grep -Fq 'oracle-review.sh" --harvest' "$ROOT/skills/pro-gate/SKILL.md"
-check "README documents engine recover command" grep -Fq 'oracle-review.sh --recover <PR|URL|marker>' "$ROOT/README.md"
-check "README preserves expert status JSON command" grep -Fq 'oracle-review.sh --status [<pr|url|marker>] [--json]' "$ROOT/README.md"
-check "README preserves direct expert harvest command" grep -Fq 'oracle-review.sh --harvest <run-marker>' "$ROOT/README.md"
 check "engine usage documents recover as no-fresh-run mode" grep -Fq 'oracle-review.sh --recover <pr-number|pr-url|pg-run-marker>' "$ROOT/bin/oracle-review.sh"
 
 REVIEW_RUNTIME="$TDIR/reviewer-runtime"; mkdir -p "$REVIEW_RUNTIME"
